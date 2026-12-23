@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "双站求职助手 · 前程无忧与猎聘",
+  "version": "2.14.0",
+  "minimum_chrome_version": "110",
+  "description": "筛选 AI 应用、智能体和大模型开发岗位，按平台独立控制默认简历投递。",
+  "permissions": ["scripting", "activeTab"],
+  "host_permissions": [
+    "https://we.51job.com/*",
+    "https://jobs.51job.com/*",
+    "https://www.liepin.com/*"
+  ],
+  "optional_host_permissions": ["https://c.liepin.com/*"],
+  "action": {"default_title": "打开双站投递工作台"},
+  "background": {"service_worker": "open.js"},
+  "options_page": "index.html"
+}

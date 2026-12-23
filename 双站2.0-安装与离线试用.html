@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双站求职助手 2.0 · 前程无忧与猎聘</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#18322f;--sub:#576c68;--brand:#146454;--line:#dee7e3;--bg:#f4f7f5;--mint:#e5f3ec;--paper:white;color:var(--ink);background:var(--bg);font:14px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+body,p,h1,h2,h3,fieldset{margin:0}button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0;font-weight:600}button:disabled{opacity:.55;cursor:default}button:not(:disabled):hover,a:hover{filter:brightness(.86)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.pills input:focus-visible+span{outline:3px solid #8fccb6;outline-offset:2px}a,.link{color:var(--brand);text-underline-offset:4px}.link{font-size:13px}h1{font-size:29px;letter-spacing:-.6px;line-height:1.35}h2{font-size:16px;line-height:1.5}p,.row>span{color:var(--sub);font-size:13px}p{margin-top:5px}header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1130px,93%);margin:auto}.top,.brand,nav,.row,.heading,.quota,.notice,.actions,.check,.source,.pills,.filters,.cardtop,.desc,.tags{display:flex;align-items:center;gap:10px}.top{min-height:70px}.brand{font-size:17px;letter-spacing:.3px;white-space:nowrap}.top>.badge{margin-left:auto}nav{margin-left:46px;gap:28px;align-self:stretch}nav button{font-weight:500;color:var(--sub);border-bottom:3px solid transparent;padding:3px 3px 0}nav .active{border-color:var(--brand);color:var(--brand);font-weight:700}.badge,.tag{border-radius:6px;font-weight:500;background:var(--mint);color:var(--brand);font-size:12px;padding:3px 9px;white-space:nowrap}.badge:before{content:"";display:inline-block;border-radius:50%;width:6px;height:6px;background:currentColor;margin:0 6px 2px 0}
+main{padding-bottom:70px}.heading,.row,.notice,.cardtop{justify-content:space-between}.heading{padding:29px 0 23px}.quota{font-size:13px;color:var(--sub);gap:7px}.quota strong{font:600 24px/1.4 "Segoe UI",sans-serif;color:var(--ink)}progress{height:7px;width:105px;margin-left:6px;appearance:none}progress::-webkit-progress-bar{background:#dce6e0;border-radius:5px}progress::-webkit-progress-value{background:var(--brand);border-radius:5px}
+.notice{padding:13px 20px;background:#e4f2ed;border-radius:12px;margin-bottom:17px;font-size:13px}.grid{display:grid;gap:20px;grid-template-columns:304px minmax(0,1fr);align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:21px 23px;box-shadow:0 2px 3px #143e2e03}.right{display:grid;gap:16px;min-width:0}.right>.panel{min-width:0}.controls .row{border-bottom:1px solid var(--line);padding-bottom:14px}fieldset{padding:0;border:0;min-width:0}.field,.twos{display:block;margin-top:17px}label,.field strong{font-weight:500;font-size:13px}.field strong{display:block;margin-bottom:7px}.check{margin:6px 0;cursor:pointer;font-size:14px;font-weight:400}.check input{width:16px;height:16px;accent-color:var(--brand);margin:0}.pills{gap:7px}.pills label{flex:1;position:relative}.pills input{position:absolute;opacity:0;width:1px}.pills span{display:block;text-align:center;cursor:pointer;background:white;border:1px solid #d4dfdb;color:var(--sub);border-radius:8px;padding:6px}.pills input:checked+span{background:#e6f4ec;border-color:#93bfae;color:#0d604f;font-weight:600}
+.twos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.twos label{min-width:0}input:not([type=checkbox]),select{padding:7px 9px;border-radius:8px;background:white;border:1px solid #d4dfdb;width:100%;min-width:0;font-size:14px;font-weight:400;line-height:22px;height:39px;margin-top:5px}::placeholder{font-size:12px;color:#687f78}details{margin-top:19px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:var(--sub);font-size:13px}.source{margin:14px 0;flex-wrap:wrap}.source label{color:var(--sub)}.source select{width:0;flex:1;margin:0}.actions{justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.primary,.secondary,.danger{border:1px solid var(--brand);background:var(--brand);padding:9px 19px;border-radius:9px;color:white;font-size:14px}.danger{background:#b44134;border-color:#b44134}.secondary{background:white;border-color:#c9d9d4;color:var(--brand)}.secondary:hover{background:#f7faf9}.status{margin-top:13px;overflow-wrap:anywhere}.status.error{color:#a23b28}.status.busy{color:var(--brand)}.filters{flex-wrap:wrap;margin:14px 0 0;gap:6px}.filters button{font-size:13px;padding:5px 10px;color:var(--sub);border-radius:7px;font-weight:500;background:#f3f6f5}.filters button.active{background:var(--ink);color:white}.card{padding:17px 0;border-top:1px solid #e9eeeb;overflow-wrap:anywhere}.card:first-child{margin-top:17px}.card:last-child{padding-bottom:3px}.cardtop{align-items:flex-start}.cardtop strong,.cardtop a{font-weight:600;font-size:15px;color:var(--ink);line-height:1.6;text-decoration:none}.cardtop a:hover{color:var(--brand);text-decoration:underline}.desc,.tags{flex-wrap:wrap;gap:6px 12px;color:var(--sub);font-size:13px;margin-top:4px}.desc span:first-child{font-weight:600;color:#3b574f}.card p{color:#647972;font-size:12.5px;margin-top:6px}.tag.review,.tag.unknown{background:#fff3db;color:#90530d}.tag.old,.tag.skip{background:#edf0f2;color:#52625f}.tag.sent{background:#e0f0fd;color:#255890}.tags{gap:5px;margin-top:9px}.tags span{font:12px/1.65 "Segoe UI",sans-serif;padding:1px 7px;border-radius:5px;color:#306258;background:#eff5f2}.empty{padding:60px 0;text-align:center;color:var(--sub);font-size:14px}
+.reading{padding:27px 33px}.reading h2:not(:first-child){margin-top:23px}.reading li,.reading p,dialog p{font-size:14px;color:#3d5753;line-height:1.9;margin:8px 0}.reading ol{padding-left:23px;margin-top:8px}code{font-size:13px;background:#eef3f1;padding:2px 6px;border-radius:4px}dialog{border:0;border-radius:17px;padding:27px;max-width:min(480px,93%);color:var(--ink)}dialog::backdrop{background:#123d3660}dialog h2{font-size:19px}#more{width:100%;margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.top{flex-wrap:wrap;padding-top:14px}nav{order:3;margin-left:0;width:100%;gap:19px}nav button{padding:6px 0 10px}.quota progress{display:none}.quota{gap:4px}.panel{padding:17px}.heading{padding:19px 0}.heading h1{font-size:23px}.notice{flex-wrap:wrap}.source{gap:6px}.reading{padding:17px}.controls .row{padding-bottom:10px}}
+.sites{display:grid;gap:20px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}
+.site{padding:16px 22px;min-width:0}.site .check{margin:0;font-size:16px}.site .row a{color:#486c65;font-size:12px;text-decoration:none}.site .row a:hover{text-decoration:underline}.tag51{background:#fef0e3;color:#a04d09}.taglp{background:#e9f1fa;color:#225c9c}
+.budget{display:flex;align-items:center;gap:7px;color:var(--sub);margin-top:8px;flex-wrap:wrap}.budget b{font:600 27px/1.4 "Segoe UI",sans-serif;color:var(--ink)}.budget label{display:flex;align-items:center;gap:7px;color:var(--sub)}
+.budget input[type=number]{margin:0;width:68px;height:28px;padding:2px 6px;line-height:20px;color:var(--ink);background:#f8faf9;font-weight:600}
+.budget>span{margin-left:auto;font-size:13px}.site progress{width:100%;margin:8px 0 0;display:block;height:6px}.site .choice{display:flex;align-items:center;gap:10px;color:var(--sub);margin-top:13px}.choice select{flex:1;min-width:0;margin:0;height:34px;font-size:13px;padding:4px 8px}
+.substatus{font-size:12.5px;overflow-wrap:anywhere;margin-top:11px}.site.off{background:#f8faf9;color:var(--sub)}.site.off .budget,.site.off progress{opacity:.6}.error{color:#a23820}.busy{color:var(--brand)}
+.site.off .substatus{color:var(--sub)}.cross{margin-top:15px;font-size:13px}#summary{margin:10px 0 0;overflow-wrap:anywhere}.action .actions{justify-content:flex-start}.tag{line-height:1.55;font-size:12px}.cardtop strong,.cardtop a{margin-right:auto;overflow-wrap:anywhere}
+#siteFilter{width:135px;margin:0}#moreLog{margin:16px auto 0;display:block}#confirm .check{align-items:flex-start;line-height:1.65;margin-top:15px;font-size:14px}#confirm .check input{flex-shrink:0;margin-top:4px}
+#confirm #remaining{color:var(--brand);font-weight:600}.results{min-height:270px}#locked{background:#fdf3de;color:#785316}
+@media(max-width:800px){.sites{grid-template-columns:1fr;gap:12px}.site{padding:15px 17px}.site .row{flex-wrap:wrap}.panel .row{flex-wrap:wrap}.heading{align-items:flex-start;flex-wrap:wrap}.cardtop{gap:7px;flex-wrap:wrap}.budget>span{margin-left:0}.actions button{padding:8px 12px}#demo{font-size:13px;padding:8px 12px}}
+
+#remaining{font-weight:600;color:var(--brand)}
+#liveArea .actions{justify-content:flex-start}#start{min-width:165px}#stop{width:100%}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);padding:12px 0;margin:16px 0 10px;background:#f2f7f4;border-radius:10px}
+#stats div{text-align:center;font-size:12px;color:var(--sub);border-right:1px solid var(--line)}
+#stats div:last-child{border:0}#stats b{display:block;font:600 23px/1.3 "Segoe UI",sans-serif;color:var(--brand)}
+.tag.pending{background:#eaeef6;color:#495972}
+</style>
+
+
+
+
+
+
+
+</head>
+<body>
+<header><div class="top wrap">
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#15594c"/><path d="m7 16 11-7 11 7-11 7Z" fill="#fff"/><path d="m7 21 11 7 11-7" fill="none" stroke="#a6e7bc" stroke-width="3" stroke-linejoin="round"/></svg><b>双站求职助手 2.0</b></div>
+  <nav><button data-nav="main" class="active">投递工作台</button><button data-nav="history">投递记录</button><button data-nav="help">安装与使用</button></nav>
+  <span class="badge" id="mode">本机运行</span>
+</div></header>
+<main class="wrap">
+<section id="main">
+  <div class="heading"><div><h1>AI 应用开发</h1><p>全职社招 · 使用各平台默认在线简历</p></div><button id="demo" class="secondary">试筛模拟职位</button></div>
+  <div class="notice" id="offline" hidden><div><b>离线试用</b>　以下为虚构职位。你可以调整条件，查看哪些职位会入选。</div><button class="link" data-go="help">安装扩展 →</button></div>
+  <div class="notice" id="locked" hidden>今天只开放筛选。北京时间 2026 年 12 月 14 日起可手动启动投递，不会定时提交。</div>
+  <form id="config">
+    <div class="sites">
+      <div class="panel site" id="site-job51">
+        <div class="row">
+          <label class="check"><input type="checkbox" name="platform" value="job51" checked><strong>前程无忧</strong><span class="tag tag51">51job</span></label>
+          <a href="https://www.51job.com/" rel="noreferrer" target="_blank">打开网站 ↗</a>
+        </div>
+        <div class="budget"><b id="used-job51">0</b><label>/ <input id="limit-job51" type="number" min="1" max="150" value="150" required aria-label="前程无忧每日上限"> 今日已用</label><span id="stat-job51">已投 0 · 待核实 0</span></div>
+        <progress id="meter-job51" value="0" max="150"></progress>
+        <label class="choice" hidden>职位来源<select id="source-job51"><option value="auto">按城市和方向依次搜索</option></select></label>
+        <p id="state-job51" class="substatus" role="status">准备就绪</p>
+      </div>
+      <div class="panel site" id="site-liepin">
+        <div class="row">
+          <label class="check"><input type="checkbox" name="platform" value="liepin" checked><strong>猎聘</strong><span class="tag taglp">Liepin</span></label>
+          <a href="https://www.liepin.com/" rel="noreferrer" target="_blank">打开网站 ↗</a>
+        </div>
+        <div class="budget"><b id="used-liepin">0</b><label>/ <input id="limit-liepin" type="number" min="1" max="150" value="150" required aria-label="猎聘每日上限"> 今日已用</label><span id="stat-liepin">已投 0 · 待核实 0</span></div>
+        <progress id="meter-liepin" value="0" max="150"></progress>
+        <label class="choice" hidden>职位来源<select id="source-liepin"><option value="auto">按城市和方向依次搜索</option></select></label>
+        <p id="state-liepin" class="substatus" role="status">准备就绪</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel controls">
+        <div class="row"><h2>筛选条件</h2><button type="button" class="link" id="reset">恢复默认</button></div>
+        <fieldset id="fields">
+          <div class="field"><strong>工作城市</strong>
+            <div class="pills">
+              <label><input type="checkbox" name="city" value="上海"><span>上海</span></label>
+              <label><input type="checkbox" name="city" value="杭州"><span>杭州</span></label>
+              <label><input type="checkbox" name="city" value="苏州"><span>苏州</span></label>
+            </div>
+          </div>
+          <div class="field"><strong>目标方向</strong>
+            <label class="check"><input type="checkbox" name="dir" value="ai">AI 应用开发</label>
+            <label class="check"><input type="checkbox" name="dir" value="agent">Agent 开发 / 智能体开发</label>
+            <label class="check"><input type="checkbox" name="dir" value="llm">大模型应用开发</label>
+          </div>
+          <div class="twos">
+            <label>工作经验（年）<input id="years" type="number" min="0" max="60" required></label>
+            <label>最高学历<select id="degree"><option>大专</option><option>本科</option><option>硕士</option><option>博士</option></select></label>
+            <label>最低月薪（K）<input id="minK" type="number" min="0" max="999" step="0.5" placeholder="不限 · 可面议"></label>
+            <label>每组查看上限<select id="depth"><option value="30">30 个</option><option value="60">60 个</option><option value="100">100 个</option></select></label>
+          </div>
+          <label class="field">排除词<input type="text" id="exclude" placeholder="公司或职位关键词，用逗号分隔" maxlength="300"></label>
+          <label class="check cross"><input id="expand" type="checkbox">扩展搜索相关职位名</label>
+          <p>补充智能体开发、LLM 应用开发、RAG 开发等搜索词。投递前仍会核对详情。</p>
+          <label class="check cross"><input id="cross" type="checkbox">当天跨平台去重</label>
+          <p>公司、城市和职位名相同时只投一次。关闭后仍保留各站内部去重。</p>
+        </fieldset>
+      </div>
+      <div class="right">
+        <div class="panel action">
+          <div class="row"><h2>本轮任务</h2><button class="link" id="refresh" type="button" hidden>刷新已打开的职位页</button></div>
+          <p id="summary"></p>
+          <div id="liveArea" hidden>
+            <p id="remaining"></p>
+            <p>点击后直接使用所选平台的默认在线简历申请匹配职位，不再二次确认。申请可能无法撤回。</p>
+            <div class="actions">
+            <button type="button" id="start" class="primary" disabled>开始自动投递</button>
+            <button type="button" id="scan" class="secondary">只筛选</button>
+            <button type="button" id="stop" class="danger" hidden>停止本轮</button>
+          </div>
+          </div>
+          <div id="stats"><div><b id="nSeen">0</b>已识别</div><div><b id="nGood">0</b>匹配</div><div><b id="nSent">0</b>已投递</div><div><b id="nCheck">0</b>待核实</div></div>
+          <p class="status" id="status" role="status">正在加载本机记录…</p>
+        </div>
+        <div class="panel results">
+          <div class="row"><h2 id="listTitle">筛选结果</h2><span id="count"></span></div>
+          <div class="filters" id="filters"></div>
+          <div id="rows"></div>
+          <button type="button" id="more" class="secondary" hidden>查看更多</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+<section id="history" hidden>
+  <div class="heading"><div><h1>投递记录</h1><p>按北京时间统计。结果待核实的点击也占用当日名额，工具不会自动重投。</p></div><button class="secondary" id="export">导出 CSV</button></div>
+  <div class="panel"><div class="row"><h2 id="logTitle">全部记录</h2><select id="siteFilter" aria-label="记录所属平台"><option value="all">两个平台</option><option value="job51">前程无忧</option><option value="liepin">猎聘</option></select></div><div id="logRows"></div><button id="moreLog" class="secondary" hidden>查看更多记录</button></div>
+</section>
+<section id="help" hidden>
+  <div class="heading"><div><h1>前程无忧与猎聘</h1><p>双站求职助手 · 适用于桌面版 Chrome 和 Edge</p></div><button id="return" class="secondary" data-go="main">试筛模拟职位</button></div>
+  <div class="panel reading">
+    <h2>双站求职助手 2.0</h2>
+    <p>已安装的用户请关闭旧工作台，用新版完整覆盖原扩展目录，在浏览器扩展管理页点击「重新加载」。从工具栏重新打开后核对左上角版本号。请勿同时启用新旧两份。</p>
+    <h2>安装浏览器扩展</h2>
+    <ol>
+      <li>将压缩包解压到固定位置。如果已有「双站求职助手」文件夹，可直接使用。</li>
+      <li>在 <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world?hl=zh-cn" target="_blank" rel="noreferrer">Chrome</a> 地址栏输入 <code>chrome://extensions</code>，或在 <a href="https://learn.microsoft.com/zh-cn/microsoft-edge/extensions/getting-started/extension-sideloading" target="_blank" rel="noreferrer">Edge</a> 输入 <code>edge://extensions</code>。打开「开发者模式」。</li>
+      <li>点击「加载已解压的扩展程序」或「加载解压缩的扩展」，选中含 <code>manifest.json</code> 的「双站求职助手」文件夹。之后请保留此文件夹。</li>
+      <li>在同一浏览器登录要使用的网站。核对 <a href="https://www.51job.com/" target="_blank" rel="noreferrer">前程无忧</a> 设为「快速投递」的简历和 <a href="https://www.liepin.com/" target="_blank" rel="noreferrer">猎聘</a> 的默认在线简历，检查是否附带其他材料。工具不会替你更改简历设置或选取电脑里的文件。</li>
+      <li>从浏览器工具栏点击扩展图标打开工作台。勾选一个或两个网站，检查上限和条件。先点「只筛选」，在结果中点职位名称查看原文。</li>
+    </ol>
+    <h2>启动后会发生什么</h2>
+    <p>登录并核对默认简历后，点击一次「开始自动投递」即可运行整轮，无需在工作台二次确认。打开扩展不会自动启动。「只筛选」也会核对候选详情，但不会提交申请。</p>
+    <p>默认每站搜索 3 个城市与 7 个职位关键词的 21 种组合。关闭扩展搜索后每站为 9 组。也可先在网站打开搜索结果，回工作台点击「刷新已打开的职位页」，再为该站指定搜索页。指定后会从此页开始读取，并尝试向后翻页。网站可能忽略部分检索参数，请核对实际结果。</p>
+    <p>自动投递会按当前选项重新检索。每批优先处理技术栈匹配较多的职位，打开详情核对编号、公司、职位名称和要求。只点明确的单职位申请按钮，遇到明确的当前岗位默认简历确认框，可再确认一次。聊天、收藏或邀请反馈都不计作投递。</p>
+    <p>请保持工作台和任务页打开，不要手动切换任务页内容。两站交替按组处理。一站触发限额、登录、验证、付费、选简历、需要答题或结果不明时，该站暂停，另一已选站可继续。需要停止两站时，点「停止本轮」。已发出的申请无法由工具撤回。</p>
+    <h2>筛选和名额</h2>
+    <p>针对全职社招。4 年经验可匹配 3–5 年，要求 5 年以上会跳过，1–3 年留待复核。本科可选大专及本科门槛，薪资默认不限，含面议。填写排除词可排除指定公司或工作内容。Python、FastAPI、RAG、LangGraph、NL2SQL、多智能体等技能会用于匹配和排序。对 Python 后端等泛开发职位，还会核对是否明确负责 AI 应用开发。</p>
+    <p>两站各自每天最多尝试 150 次，可分别调低。该上限只计算此扩展在当前浏览器配置中的尝试。网站可另设限制，名额用不完也不会放宽匹配条件。北京时间零点重置当日计数并结束旧任务。默认跨站跳过当天同公司、同城、同名的重复职位。相同平台、相同职位编号会一直去重。</p>
+    <p>网站明确报告成功后才记录为「已投递」。按钮点击后若结果不明，按「待核实」占用一个名额并暂停该站。请到网站投递记录中核对，工具不会重试此职位。意外关闭工作台也可能留下待核实记录。</p>
+    <h2>适用范围与隐私</h2>
+    <p>此工具独立于 BOSS 直聘版本。按规则匹配，可能漏选或误判。站点改版或要求验证时，请回到网页处理。若未识别职位，可手动搜索后指定已有列表页，或只勾选另一个网站运行。</p>
+    <p>本机只保存设置、必要职位信息及投递记录，不读取密码或 Cookie，不向第三方模型发送数据。请勿在同一浏览器配置内混用多人的求职账号。清理扩展数据或卸载可能丢失历史去重记录，请定期导出。</p>
+    <p>平台可能限制自动化操作。仅在平台规则允许时使用。投递前请核对账号设置，尤其是前程无忧的快速申请简历、英文简历与求职信。参见 <a href="https://www.51job.com/pm/app/app_qa.php" target="_blank" rel="noreferrer">前程无忧官方帮助</a>。离线试用不会连接求职账号，试用设置与正式扩展分开。</p>
+  </div>
+</section>
+</main>
+<script>
+// Pure, synchronous matching. No network calls, storage or DOM access.
+(() => {
+  'use strict';
+  const labels = { ai: 'AI 应用开发', agent: 'Agent 开发', llm: '大模型应用开发' };
+  const norm = s => String(s ?? '').normalize('NFKC').toLowerCase().trim();
+  const compact = s => norm(s).replace(/\s+/g, '');
+  const split = s => norm(s).split(/[,、;\n]+/).map(compact).filter(Boolean);
+  const empty = v => v == null || (typeof v === 'string' && !v.trim());
+  const hasDev = s => /开发|研发|全栈|工程师|程序员|\b(?:developers?|engineers?|engineering|programmers?|full[\s-]?stack)\b/.test(s);
+  const unrelated = /销售|售前|售后|商务拓展|产品经理|产品专员|产品运营|产品负责人|项目经理|运营专员|运营经理|培训师|讲师|教师|老师|教研|助教|课程顾问|标注员|设计师|测试工程师|运维工程师|技术支持|实施顾问|\b(?:sales|pre[- ]?sales|trainer|instructor|consultant|qa|tester|product manager|project manager|(?:travel|insurance|real estate|customer service) agent)\b/;
+
+  function signals(text) {
+    const s = norm(text);
+    const t = s.replace(/[\s_-]+/g, '');
+    const agent = /智能体|(?:^|[^a-z])(?:(?:multi|ai|llm|multi-ai)[\s_-]*)?agent(?:s|ic)?(?![a-z])/.test(s) || /aiagent|multiagent|agenticai/.test(t);
+    const llm = /大(?:语言|多模态)?模型|largelanguagemodel|(?:^|[^a-z])llms?(?![a-z])/.test(s) || /largelanguagemodel|llmapp|llm应用/.test(t);
+    const ai = /人工智能|(?:^|[^a-z])(?:gen(?:erative)?[\s-]?)?ai(?:gc)?(?![a-z])/.test(s) || /aiapp|appliedai/.test(t);
+    const app = /应用|业务落地|(?:^|[^a-z])rag(?![a-z])|\b(?:apps?|applications?|applied)\b/.test(s) || /aiapp|llmapp/.test(t);
+    return { agent, llm, ai, app };
+  }
+
+  function role(job, dirs) {
+    const title = norm(job.title);
+    const t = compact(title);
+    const { agent, llm, ai, app } = signals(title);
+    const picks = [agent && 'agent', llm && app && 'llm', ai && app && 'ai'].filter(Boolean);
+    const dir = picks.find(id => dirs.includes(id)) || '';
+    const result = (status, reason) => ({ status, reason, dir });
+    if (!dirs.length) return result('skip', '未选择目标岗位方向');
+    if (unrelated.test(t) || unrelated.test(title) || (!hasDev(title) && /客服|运营|培训|标注/.test(t)))
+      return result('skip', '职位名称显示为非目标岗位');
+    if (/算法|模型训练|模型预训练|研究员|科学家|模型微调|算法研究|基础模型|(?:^|[^a-z])(?:researcher|scientist|algorithm)\b/.test(title)) {
+      return dir ? result('review', '岗位涉及算法或研究，需核实应用开发职责')
+        : result('skip', '偏算法或模型研究');
+    }
+    if (dir && hasDev(title)) {
+      if (/顾问|解决方案|产品|架构师|实施工程师|技术经理|培训|测试|运维|ai辅助|辅助编程|\b(?:solutions?|architect|support|training|test)\b/.test(title))
+        return result('review', '可能兼有非开发职责');
+      return result('match', labels[dir] + '，符合筛选条件');
+    }
+    if (picks.length && !dir) return result('skip', '不在已选岗位方向中');
+    if (dir || (llm && dirs.includes('llm')) || (ai && dirs.includes('ai')))
+      return result('review', '职位名称未明确应用开发职责');
+    if (!title || hasDev(title)) {
+      const detail = signals([title, job.tags, job.description].join(' '));
+      if ((detail.agent && dirs.includes('agent')) || (detail.llm && dirs.includes('llm')) ||
+          (detail.ai && detail.app && dirs.includes('ai')) || (dirs.includes('llm') && /\brag\b/.test(title)))
+        return result('review', '需核实岗位的主要开发方向');
+    }
+    return result('skip', '未识别到目标开发方向');
+  }
+
+  function locationIssue(city, choices) {
+    const wanted = split(choices).map(s => s.replace(/市$/, ''));
+    if (!wanted.length) return;
+    const s = norm(city).replace(/^.*?省[·•\s-]*/, '');
+    if (!s || /不限|全国|远程|待定|未知|面议|[,、/]|^[-—]+$/.test(s)) return ['review', '工作城市需确认'];
+    const first = s.split(/[·•\s-]/)[0].replace(/市$/, '');
+    if (wanted.includes(first)) return;
+    // District without separator or province prefix without "省" is ambiguous.
+    if (wanted.some(c => first.includes(c) || s.split(/[·•\s-]/).includes(c)))
+      return ['review', '请核实具体工作城市'];
+    return ['skip', '工作城市不符'];
+  }
+
+  const ranges = s => compact(s).replace(/[—–−~至到]/g, '-');
+  function salaryIssue(value, minK) {
+    if (!Number(minK)) return;
+    const s = ranges(value);
+    const unclear = ['review', '需确认税前月薪'];
+    if (!s || /面议|年薪|日薪|时薪|周薪|\/(?:年|天|日|小时|时|周)|每(?:年|天|日|小时|周)|提成|综合薪资/.test(s)) return unclear;
+    const monthly = s.replace(/^月薪[:]?/, '').replace(/(?:[·•*x×]?\d+(?:\.\d+)?薪)$/, '').replace(/\/月$/, '');
+    const m = monthly.match(/^(\d+(?:\.\d+)?)(万|w|千|k|元)?(?:-(\d+(?:\.\d+)?)(万|w|千|k|元)?)?(?:元)?(以上|以下|起|\+)?$/);
+    if (!m) return unclear;
+    function asK(v, u) {
+      if (u === '万' || u === 'w') return Number(v) * 10;
+      if (u === '千' || u === 'k') return Number(v);
+      if (u === '元' || Number(v) >= 1000) return Number(v) / 1000;
+      return NaN;
+    }
+    const lower = asK(m[1], m[2] || m[4]);
+    const upper = m[3] ? asK(m[3], m[4] || m[2]) : lower;
+    if (!Number.isFinite(lower + upper) || lower > upper) return unclear;
+    if (upper < minK && !['以上', '起', '+'].includes(m[5])) return ['skip', '月薪上限低于期望'];
+    if (lower < minK || m[5] === '以下') return ['review', '月薪下限未达到或未明确满足期望'];
+  }
+
+  function experienceIssue(value, years) {
+    if (empty(years)) return;
+    const s = ranges(value).replace(/[一二三四五六七八九十]/g, x => String('〇一二三四五六七八九十'.indexOf(x)));
+    if (/^(?:工作)?(?:经验|工作年限)?不限(?:经验|工作经验)?$|^无经验要求$/.test(s)) return;
+    const m = s.match(/(?:^|[^\d.])(\d+)(?:年?-(\d+))?年(及以上|以上|及以下|以下|以内|\+)?/);
+    if (!m) return ['review', '需确认工作年限要求'];
+    const maxOnly = /以下|以内/.test(m[3]);
+    const lower = maxOnly ? 0 : Number(m[1]);
+    const upper = maxOnly ? Number(m[1]) : m[2] ? Number(m[2]) : Infinity;
+    if (lower > upper) return ['review', '需核实工作年限范围'];
+    if (years < lower) return ['skip', '工作经验不足' + lower + '年'];
+    if (years > upper) return ['review', '工作经验超出招聘年限范围'];
+  }
+
+  function degreeIssue(value, degree) {
+    if (empty(degree) || /不限/.test(degree)) return;
+    const s = compact(value);
+    if (/^(?:学历)?不限(?:学历)?$|^无学历要求$/.test(s)) return;
+    const levels = [/初中/, /中专|中技|高中|职高/, /大专|专科|高职/, /本科|学士/, /硕士|研究生/, /博士/];
+    const rank = x => levels.findLastIndex(re => re.test(x));
+    const required = rank(s);
+    const actual = rank(degree);
+    if (required < 0 || actual < 0 || /以下|优先|或|及其|可放宽/.test(s)) return ['review', '需核实学历要求'];
+    if (required > actual) return ['skip', '学历低于岗位要求'];
+    if (/全日制|统招|985|211|双一流/.test(s)) return ['review', '需核实额外学历条件'];
+  }
+
+  function constraints(job,settings) {
+    const haystack = [job.title, job.company, job.tags, job.description].map(compact);
+    const hit = split(settings.exclude).find(keyword => haystack.some(field => field.includes(keyword)));
+    if (hit) return ['skip', '命中排除词“' + hit + '”'];
+    const issues = [
+      locationIssue(job.city, settings.cities),
+      salaryIssue(job.salary, settings.minK),
+      experienceIssue(job.experience, settings.years),
+      degreeIssue(job.education, settings.degree)
+    ].filter(Boolean);
+    return issues.find(([status]) => status === 'skip') || issues[0];
+  }
+  function evaluate(job = {}, settings = {}) {
+    const result = role(job, Array.isArray(settings.dirs) ? settings.dirs : Object.keys(labels));
+    if (result.status === 'skip') return result;
+    const issue = constraints(job,settings);
+    return issue ? { status: issue[0], reason: issue[1], dir: result.dir } : result;
+  }
+  const api = Object.freeze({ evaluate, constraints });
+  globalThis.MatchKit = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})();
+
+// Bundle profile matching for the dashboard and isolated page context.
+(() => {
+  "use strict";
+  // Profile evidence is local. Only the skills and work domains are included.
+  const groups=[
+    ["检索问答",/RAG(?![a-z])|检索增强|智能问答|企业(?:级|私有)?知识库|知识库(?:问答|检索|系统|构建)|向量检索|混合检索|多路召回|语义检索|文档问答/i],
+    ["智能体编排",/智能体|(?:\b|AI|multi)agents?\b|langgraph|智能客服|工具调用|function[\s_-]*call|多轮对话|工作流编排|(?:^|[^a-z])MCP(?:[^a-z]|$)/i],
+    ["智能问数",/智能问数|自然语言(?:查询|查数|转SQL)|(?:NL|text)[\s-]*(?:2|to)[\s-]*sql|chatbi|数据分析智能体/i],
+    ["大模型应用",/大模型(?:应用|落地|接口|调用|接入|集成|服务)|LLM\s*(?:应用|集成|调用|API|接入)|提示词工程|prompt\s*engineering|LangChain|大模型.*(?:问答|业务系统|工作流)/i]
+  ];
+  const tech=[
+    ["Python",/python/i],["FastAPI",/fastapi/i],["LangGraph",/langgraph/i],["LangChain",/langchain/i],
+    ["RAG",/(?:^|[^a-z])rag(?![a-z])|检索增强|知识库问答/i],["NL2SQL",/(?:nl|text)[\s-]*(?:2|to)[\s-]*sql|智能问数|自然语言查[询数]/i],
+    ["MCP",/\bmcp\b|模型上下文协议/i],["多智能体",/多智能体|多\s*agent|multi[\s-]*agent/i],
+    ["工具调用",/function[\s_-]*calling|tool[\s_-]*call|工具调用/i],["Milvus",/milvus/i],
+    ["Qdrant",/qdrant/i],["Elasticsearch",/elasticsearch/i],["SSE",/\bsse\b/i],["评测",/评测|评估体系/i]
+  ];
+  const general=/开发|研发|工程师|developer|engineer/i;
+  const focus=/大模型|知识库|RAG\b|LLM|AI|人工智能|智能问答|智能客服|智能问数|智能体|agent|nl2sql|text2sql|langchain|langgraph/i;
+  const special=/产品经理|运营|销售|售前|售后|客服专员|讲师|培训师|教师|助教|标注|测试工程师|算法研究|研究员|预训练|模型训练|运维|实施|咨询顾问|项目经理|数据分析师|技术支持|硬件|嵌入式|前端开发|前端工程师|架构师|总监|经理|负责人|科学家|consultant|sales|trainer|manager|architect|researcher/i;
+  const nonfull=/兼职|非全职|实习|在校生|暑期工|小时工|日结|校招|应届生|校园招聘|限应届|internship|\bpart[\s-]?time\b/i;
+  function evaluate(raw,cfg){
+    const job={...raw,city:String(raw.city||"").trim().replace(/^[【\[（(]|[】\]）)]$/g,"").replace(/^(?:浙江|江苏)省?[·•\s-]*/,""),
+      experience:String(raw.experience||"").replace(/^(?:无需工作经验|工作经验不限|无需经验)$/,"经验不限")};
+    const title=job.title||"",desc=(job.description||"").trim(),short=[title,job.experience,job.tags].join(" ");
+    const body=short+" "+desc;
+    const skills=tech.filter(([,r])=>r.test(body)).map(([name])=>name);
+    const domains=groups.filter(([,r])=>r.test(desc)).map(([name])=>name);
+    const stack=/python|fastapi/i.test(desc);
+    const targeted=MatchKit.evaluate(job,cfg);
+    const format=(status,reason,inspect=false,score=0)=>({status,reason,skills,domains,score,inspect,dir:targeted.dir});
+    const review=s=>format("review",s);
+    const skip=s=>format("skip",s);
+    if(nonfull.test(short)||/(?:招聘类型|岗位性质|工作性质|职位类型|用工性质)[：:\s]{0,4}(?:实习|兼职|非全职)|每周[到出]勤.{0,5}天.*实习|只招应届|仅限应届|限招应届|限应届|实习岗位|兼职岗位/.test(desc))return skip("仅考虑全职社招");
+    if(!job.id||!title.trim())return review("职位标识不全");
+    if((/算法/.test(title)&&!targeted.dir)||special.test(title)||targeted.reason==="职位名称显示为非目标岗位")return skip("岗位主职能不属于目标开发方向");
+    if(!cfg.dirs?.length)return skip("未选择目标方向");
+    const explicit=!!targeted.dir&&general.test(title);
+    const candidate=general.test(title)&&(focus.test(title+" "+job.tags)||/python|后端/i.test(title));
+    if(!explicit&&!candidate)return format(targeted.status==="match"?"review":targeted.status,targeted.reason);
+    if(!explicit&&targeted.reason==="不在已选岗位方向中")return skip(targeted.reason);
+    if(!job.company?.trim())return review("公司名称不完整");
+    // Classify mandatory fields independently from job title and description.
+    const issue=MatchKit.constraints(job,cfg);
+    if(issue){
+      const [status,reason]=issue;
+      const incomplete=!desc&&status==="review"&&(!job.city||!job.experience||!job.education||cfg.minK&&!job.salary);
+      return format(status,reason,!!incomplete);
+    }
+    if(!desc)return format(explicit?"match":"review",explicit?"方向符合，需核对详情":"可能涉及 AI 应用，自动核对详情",true);
+    if(/(?:必须|要求|仅限|限).{0,8}(?:硕士|博士)|(?:计算机|相关专业|理工科)?(?:硕士|博士)(?:及以上|以上|起步|起招)|研究生及以上/.test(desc))return review("需要核对研究生学历要求");
+    if(/(?:仅限|必须|要求).{0,8}(?:硕士|博士|985|211|双一流)|(?:硕士|博士)(?:研究生)?(?:及以上|以上)学历|(?:统招|全日制)本科(?:及以上|以上|毕业|学历)/.test(desc))
+      return review("职位描述另有学历要求");
+    const years=[...desc.matchAll(/(?:^|[^\d.\-–~至到])(\d{1,2}|[一二三四五六七八九十])\s*(?:年(?:及)?以上|\+\s*年|[-~至]\s*\d+年).{0,14}(?:经验|开发|工作)/g)];
+    if(years.some(m=>(Number(m[1])||"〇一二三四五六七八九十".indexOf(m[1]))>Number(cfg.years)))return review("详情要求的工作年限可能超过你的经验");
+    if(/(?:须|必须|硬性要求|要求|精通|熟练掌握|主力语言|主要使用|核心技术栈)[：:\s]*(?:精通|掌握|熟练使用|熟悉)?\s*(?:java(?!script)|golang|c\+\+|c#|rust|\.net)|(?:java(?!script)|golang|c\+\+|c#|rust).{0,8}(?:为主|必备|是硬性要求)/i.test(desc)&&!/(?:或|任选|任一|\/)\s*python|python.{0,20}(?:任一|任选|其中一|一种|或)/i.test(desc))
+      return review("核心语言可能不符合 Python 后端经历");
+    if(/(?:主导|负责|专注于|主要从事).{0,12}(?:模型预训练|大模型预训练|底层算子|模型训练框架|推理引擎优化|算法研究|数据标注|课程销售|教学培训|市场销售)/.test(desc)||
+       /算法|研究|训练|解决方案|产品|顾问|技术经理|培训|测试|辅助编程/i.test(title))
+      return review("可能偏训练、算法或非开发职责");
+    const deep=/(?:RAG\b|知识库问答|企业(?:级|私有)?知识库|多路召回|混合检索|检索增强|langchain|langgraph|工具调用|function[\s_-]*calling|多智能体|智能问数|NL2SQL|text2sql|MCP\b)/i.test(desc);
+    if(!explicit){
+      const enabled=cfg.dirs.some(d=>d==="agent"?/agent|智能体|智能客服|工具调用/i.test(desc):d==="llm"?/大模型|llm|RAG\b|检索增强/i.test(desc):/AI应用|人工智能|智能问答|知识库|智能问数|大模型|LLM/i.test(desc));
+      const duties=/(?:负责|主导|参与|设计|构建|搭建|实现|研发|开发|建设|落地).{0,32}(?:RAG\b|大模型应用|智能体|agent|智能问数|知识库问答|NL2SQL|多路召回|检索增强)|(?:RAG\b|智能体|agent|大模型应用|智能问数|知识库问答|NL2SQL|检索增强).{0,18}(?:开发|搭建|设计|落地|研发|建设)/i.test(desc);
+      if((/^AI\s*工程师$/i.test(title)&&!/(?:负责|主导|参与|研发|开发|搭建|建设)/.test(desc))||!enabled||!duties||!deep||(!stack&&domains.length<2))return review("泛开发岗，缺少 AI 应用主职责或技术依据");
+    }
+    if(!domains.length && !(explicit&&stack&&/AI\s*应用|人工智能应用|智能问答|自然语言处理|向量数据库|大语言模型|LLM|大模型|FastAPI/i.test(desc)))return review("详情没有足够的相关技术或项目证据");
+    if(!deep&&!stack&&domains.length<2)return review("仅方向相似，未找到足够的技术交集");
+    if(/(?:必须|只招|仅限|要求|专职).{0,8}(?:驻场销售|电话销售|授课|招生)|(?:不涉及|无需|不做|非)(?:任何)?(?:开发|编程|代码|技术研发)/.test(desc))
+      return review("主要职责可能不涉及开发");
+    const score=(explicit?4:2)+(deep?4:0)+Math.min(3,domains.length)+(stack?2:0)+Math.min(4,skills.length);
+    const reason=[explicit?"开发方向一致":"职责明确涉及 AI 应用",...domains.slice(0,3),stack?"Python 后端":""].filter(Boolean).join(" · ");
+    return format("match",reason,true,score);
+  }
+  globalThis.JobFit=Object.freeze({evaluate});
+})();
+
+(() => {
+  'use strict';
+  const names={job51:"前程无忧",liepin:"猎聘"};
+  const sites=Object.keys(names);
+  const cities=["上海","杭州","苏州"];
+  const roles={ai:"AI应用开发",agent:"Agent开发",llm:"大模型应用开发"};
+  const defaults={sites,limits:{job51:150,liepin:150},cities:cities.join(","),dirs:Object.keys(roles),minK:0,years:4,degree:"本科",depth:60,exclude:"",cross:true,expand:true};
+  const clean=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/\s+/g,"");
+  const day=(now=Date.now())=>new Date(now+28800000).toISOString().slice(0,10);
+  const enabled=()=>day()>="2026-12-14";
+  const portal=site=>site==="job51"?globalThis.Job51:site==="liepin"?globalThis.Liepin:null;
+  const key=job=>job.site+"/"+job.id;
+  function allowed(site,url){
+    try {
+      const u=new URL(url);
+      return u.protocol==="https:" && !u.username && !u.password && !u.port &&
+       (site==="liepin"?u.hostname==="www.liepin.com":site==="job51"&&["we.51job.com","jobs.51job.com"].includes(u.hostname));
+    }catch{return false;}
+  }
+  function valid(job){
+    return !!job?.id && typeof job.id==="string" && allowed(job.site,job.url) && portal(job.site)?.identify(job.url)===job.id;
+  }
+  function publicURL(job){
+    if(!valid(job))return "";
+    const u=new URL(job.url);
+    return portal(job.site).identify(u.origin+u.pathname)===job.id?u.origin+u.pathname:"";
+  }
+  function queries(cfg,site){
+    const selected=cfg.cities.split(",").filter(c=>cities.includes(c));
+    const dirs=cfg.dirs.filter(d=>Object.hasOwn(roles,d));
+    const aliases={ai:"AI开发工程师",agent:"智能体开发",llm:"LLM应用开发"};
+    const words=dirs.map(d=>roles[d]);
+    if(cfg.expand){
+      words.push(...dirs.map(d=>aliases[d]));
+      if(dirs.includes("ai")||dirs.includes("llm"))words.push("RAG开发");
+    }
+    return words.flatMap((_,i)=>selected.map((city,j)=>{
+      const word=words[(i+j)%words.length];
+      const url=portal(site).search(city,word);
+      if(!allowed(site,url)||!portal(site).isSearch(url))throw Error("无法识别本站的搜索网址。");
+      return {site,city,word,url};
+    }));
+  }
+  const normalize=job=>({...job,
+    city:String(job.city||"").trim().replace(/^[【\[（(]|[】\]）)]$/g,"").replace(/^工作地点[：:\s]*/,"").replace(/^(浙江|江苏)[·\s-]/,""),
+    education:String(job.education||"").trim().replace(/^(?:学历要求[：:\s]*)/,""),
+    experience:String(job.experience||"").trim().replace(/^(?:工作年限|工作经验要求)[：:\s]*/,"").replace(/^(?:无工作经验要求|不要求经验|工作经验不限|经验不限|无经验要求)$/,"经验不限")
+  });
+  function assess(input,cfg){
+    const job=normalize(input);
+    const result=JobFit.evaluate(job,cfg);
+    if(!job.city||!job.experience||!job.education){
+      if(result.status==="review" && result.dir && job.title && job.company)result.inspect=true;
+    }
+    return result;
+  }
+  const fingerprint=j=>[j.company,j.title,normalize(j).city.replace(/^.*?省[·•\s-]*/,"").split(/[·•\s-]/)[0].replace(/市$/,"")].map(clean).join("|");
+  const same=(a,b)=>a?.site===b?.site && a.id===b.id && clean(a.title)===clean(b.title) && clean(a.company)===clean(b.company);
+  const unchanged=(a,b)=>same(a,b)&&["city","experience","education","salary","description"].every(k=>clean(a[k])===clean(b[k]));
+  function ledger(db){
+    let log=new Map();
+    async function reload(){
+      const rows=await db.all();
+      if(!Array.isArray(rows) || rows.some(row=>!sites.includes(row?.site)||!row?.id||!row.date||!["unknown","sent"].includes(row.status)))
+        throw Error("本机记录异常，已停用自动投递。");
+      log=new Map(rows.map(row=>[key(row),{...row,sign:fingerprint(row)}]));
+    }
+    const read=()=>[...log.values()].sort((a,b)=>b.at-a.at);
+    const today=(site,date=day())=>[...log.values()].filter(r=>r.site===site && r.date===date);
+    function duplicate(job,cfg){
+      if(log.has(key(job)))return "本站已尝试过这个职位";
+      const sign=fingerprint(job),date=day();
+      for(const item of log.values()){
+        if(item.date===date && (cfg.cross || item.site===job.site) && item.sign===sign)
+          return names[item.site]+"今天已处理同公司同城同名职位";
+      }
+      return "";
+    }
+    async function reserve(job,cfg,date){
+      if(!enabled()||date!==day())throw Error("当前日期不允许继续投递。");
+      if(!cfg.sites.includes(job.site) || !valid(job) || !job.description?.trim() || assess(job,cfg).status!=="match")
+        throw Error("职位未通过最终复核。");
+      const limit=cfg.limits[job.site];
+      if(!Number.isInteger(limit)||limit<1||limit>150||today(job.site,date).length>=limit)throw Error("已达本站当日上限。");
+      if(duplicate(job,cfg))throw Error("已处理过该职位。");
+      const {site,id,title,company,city,experience,education,salary}=job;
+      const fit=assess(job,cfg);
+      const row={site,id,title,company,city,experience,education,salary,date,reason:fit.reason,skills:fit.skills,at:Date.now(),status:"unknown",url:publicURL(job),sign:fingerprint(job)};
+      await db.add(row);
+      log.set(key(row),row);
+      return row;
+    }
+    async function finish(row,outcome){
+      if(log.get(key(row))?.status!=="unknown")throw Error("请核对投递记录。");
+      if(outcome==="sent"){
+        const done={...row,status:"sent"};
+        await db.put(done);
+        log.set(key(row),done);
+      }else if(outcome==="noClick"){
+        await db.remove(row);
+        log.delete(key(row));
+      }
+    }
+    return {reload,read,today,duplicate,reserve,finish};
+  }
+  async function database(){
+    const db=await new Promise((ok,fail)=>{
+      const req=indexedDB.open("role-desk-log",1);
+      req.onupgradeneeded=()=>req.result.createObjectStore("applications",{keyPath:["site","id"]});
+      req.onsuccess=()=>ok(req.result);
+      req.onerror=()=>fail(req.error);
+      req.onblocked=()=>fail(Error("本机记录被占用，请关闭其他工作台后重试。"));
+    });
+    function transact(mode,fn){
+      return new Promise((ok,fail)=>{
+        const tx=db.transaction("applications",mode);
+        const op=fn(tx.objectStore("applications"));
+        tx.oncomplete=()=>ok(op.result);
+        tx.onabort=()=>fail(tx.error || Error("无法保存本机记录。"));
+      });
+    }
+    return {all:()=>transact("readonly",s=>s.getAll()),add:r=>transact("readwrite",s=>s.add(r)),put:r=>transact("readwrite",s=>s.put(r)),remove:r=>transact("readwrite",s=>s.delete([r.site,r.id]))};
+  }
+  globalThis.Duo=Object.freeze({names,sites,cities,roles,defaults,day,enabled,portal,key,allowed,valid,publicURL,queries,assess,same,unchanged,ledger,database,clean});
+})();
+
+(() => {
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const all=q=>Array.from(document.querySelectorAll(q));
+  const make=(name,content="",cls="")=>{
+    const node=document.createElement(name);
+    node.textContent=content;node.className=cls;
+    if(name==="button")node.type="button";
+    return node;
+  };
+  const installed=false;
+  if(installed&&(!globalThis.JobFit||!globalThis.Duo||!globalThis.DualBrowser||!globalThis.DualRunner||!globalThis.Job51||!globalThis.Liepin)){
+    $("status").textContent="扩展文件缺失或版本不一致。请将新版完整解压到原目录，重新加载扩展并重新打开工作台。";
+    $("status").className="status error";
+    $("demo").disabled=true;
+    return;
+  }
+  const labels={match:"匹配",pending:"待检查",review:"待复核",skip:"已排除",old:"已处理",sent:"已投递",unknown:"待核实"};
+  const examples=[
+    ["job51","AI Agent 开发工程师","示例甲公司","上海-浦东新区","2.5-4万","3-5年经验","本科","Python LangGraph MCP RAG FastAPI"],
+    ["liepin","大模型应用开发工程师","示例乙公司","杭州-余杭区","薪资面议","3-5年","本科","RAG 向量检索 Milvus LangChain"],
+    ["job51","AI 应用开发工程师","示例丙公司","苏州-工业园区","1.8-2.8万","经验不限","本科","智能问数 Python FastAPI"],
+    ["liepin","智能体开发工程师","示例丁公司","上海-徐汇区","30-50k","5-10年","本科","多智能体"],
+    ["job51","AI 应用开发实习生","示例戊公司","杭州","200元/天","经验不限","本科","数据分析"],
+    ["liepin","大模型算法研究员","示例己公司","上海","35-55k","3-5年","硕士","训练"],
+    ["job51","AI 应用开发工程师","示例庚公司","南京","2-3.5万","3-5年经验","本科","Python"],
+    ["liepin","大模型应用工程师","示例辛公司","杭州","25-45k","3-5年","硕士","RAG"],
+    ["job51","Python 后端开发（智能体）","示例壬公司","苏州","2-3.5万","1-3年经验","本科","工具调用"],
+    ["liepin","AI 工程师","示例癸公司","上海","面议","3-5年","本科","大模型应用"],
+    ["liepin","智能体研发工程师","示例子公司","苏州","18-30k·14薪","3年以上","本科","多智能体 NL2SQL LangGraph"],
+    ["job51","大模型应用开发工程师","示例丑公司","杭州","1.5-2万","3-4年经验","本科","Python Elasticsearch 评测"]
+  ].map(([site,title,company,city,salary,experience,education,tags],i)=>({site,id:"sample"+i,title,company,city,salary,experience,education,tags,description:"负责开发 "+tags+(i===11?" 大模型应用":"") ,sample:true}));
+  const records=new Map();
+  let log=null,active=null,demo=!installed,filter="all",max=25,logMax=50,scheduled=false,dbError="";
+  const messages=(s,cls="")=>{$("status").textContent=s;$("status").className="status "+cls;};
+  const checks=name=>all('input[name="'+name+'"]');
+  const selected=name=>checks(name).filter(x=>x.checked).map(x=>x.value);
+  function nav(name){
+    for(const b of all("[data-nav]")){
+      b.classList.toggle("active",b.dataset.nav===name);
+      $(b.dataset.nav).hidden=b.dataset.nav!==name;
+    }
+    if(name==="history")drawLog();
+    window.scrollTo(0,0);
+  }
+  all("[data-nav],[data-go]").forEach(b=>b.onclick=()=>nav(b.dataset.nav||b.dataset.go));
+  function fill(c){
+    for(const k of ["years","degree","minK","exclude","depth"])$(k).value=k==="minK"&&!c[k]?"":String(c[k]);
+    for(const s of Duo.sites)$("limit-"+s).value=String(c.limits[s]);
+    $("expand").checked=c.expand!==false;
+    $("cross").checked=!!c.cross;
+    for(const [name,values] of [["platform",c.sites],["city",c.cities.split(",")],["dir",c.dirs]])checks(name).forEach(x=>x.checked=values.includes(x.value));
+  }
+  function settings(){
+    return {expand:$("expand").checked,sites:selected("platform"),cities:selected("city").join(","),dirs:selected("dir"),
+      limits:Object.fromEntries(Duo.sites.map(s=>[s,Number($("limit-"+s).value)])),
+      degree:$("degree").value,years:Number($("years").value),minK:Number($("minK").value),depth:Number($("depth").value),exclude:$("exclude").value.trim(),cross:$("cross").checked};
+  }
+  function valid(){
+    const c=settings();
+    if(!$("config").reportValidity())return null;
+    if(!c.sites.length||!c.cities||!c.dirs.length){messages("请至少选择一个平台、一个城市和一个岗位方向。","error");return null;}
+    if(c.sites.some(s=>!Number.isInteger(c.limits[s])||c.limits[s]<1||c.limits[s]>150)||![30,60,100].includes(c.depth)){
+      messages("请检查各站每日名额和每组查看上限。","error");return null;
+    }
+    if(installed)try{localStorage.setItem("dual-profile",JSON.stringify(c));}catch{messages("无法保存筛选条件，请检查本机存储权限。","error");return null;}
+    return c;
+  }
+  function totals(){
+    const cfg=settings();
+    $("locked").hidden=Duo.enabled();
+    $("start").disabled=!!active||!installed||!log||!Duo.enabled()||!cfg.sites.length;
+    $("scan").disabled=!!active||!installed||!log||!cfg.sites.length;
+    for(const s of Duo.sites){
+      const on=cfg.sites.includes(s);
+      const rows=log?.today(s)||[];
+      const num=rows.filter(r=>r.status==="sent").length;
+      $("used-"+s).textContent=dbError?"—":String(rows.length);
+      $("meter-"+s).max=Math.max(1,cfg.limits[s]);
+      $("meter-"+s).value=rows.length;
+      $("stat-"+s).textContent="已投 "+num+" · 待核实 "+(rows.length-num);
+      $("limit-"+s).disabled=!on||!!active;
+      $("source-"+s).disabled=!on||!!active;
+      $("site-"+s).classList.toggle("off",!on);
+    }
+    const total=installed?cfg.sites.reduce((n,s)=>n+(Number($("source-"+s).value)?1:Duo.queries(cfg,s).length),0):0;
+    const budgets=cfg.sites.map(s=>Duo.names[s]+"剩余 "+Math.max(0,cfg.limits[s]-(log?.today(s).length||0))+" 次");
+    $("remaining").textContent=budgets.join(" · ");
+    $("start").disabled ||= !!log&&cfg.sites.every(s=>log.today(s).length>=cfg.limits[s]);
+    $("summary").textContent=cfg.sites.map(s=>Duo.names[s]).join(" + ")+" · "+(installed?total+" 组搜索":"模拟筛选")+" · "+(cfg.cross?"当天跨站去重":"仅站内去重");
+    if(!$("history").hidden)drawLog();
+  }
+  function card(job,result){
+    const block=make("div","","card"),top=make("div","","cardtop"),details=make("div","","desc");
+    const link=!job.sample&&Duo.publicURL(job);
+    const title=make(link?"a":"strong",job.title);
+    if(link){title.href=link;title.rel="noreferrer";title.target="_blank";}
+    top.append(make("span",Duo.names[job.site],"tag "+(job.site==="job51"?"tag51":"taglp")),title,make("span",labels[result.status],"tag "+result.status));
+    for(const x of [job.company,job.city,job.salary,job.experience,job.education])if(x)details.append(make("span",x));
+    block.append(top,details,make("p",result.reason));
+    if(result.skills?.length&&["match","review","sent"].includes(result.status)){
+      const tags=make("div","","tags");
+      result.skills.slice(0,7).forEach(x=>tags.append(make("span",x)));
+      block.append(tags);
+    }
+    return block;
+  }
+  function draw(){
+    scheduled=false;
+    const rows=[...records.values()];
+    $("listTitle").textContent=demo?"模拟职位":"筛选结果";
+    $("count").textContent=rows.length+" 个职位";
+    $("filters").replaceChildren();$("rows").replaceChildren();
+    const order=["all","sent","match","unknown","review","pending","skip","old"];
+    const groups=Object.fromEntries(order.map(k=>[k,k==="all"?rows:rows.filter(x=>x.result.status===k)]));
+    $("nSeen").textContent=String(rows.length);
+    $("nGood").textContent=String(groups.sent.length+groups.match.length+groups.unknown.length);
+    $("nSent").textContent=String(groups.sent.length);
+    $("nCheck").textContent=String(groups.unknown.length);
+    if(!groups[filter].length)filter="all";
+    for(const k of order){
+      if(!groups[k].length&&!["match","review","skip"].includes(k))continue;
+      const button=make("button",(labels[k]||"全部")+" "+groups[k].length,filter===k?"active":"");
+      button.disabled=!groups[k].length;
+      button.onclick=()=>{filter=k;max=25;draw();};
+      $("filters").append(button);
+    }
+    const subset=groups[filter].sort((a,b)=>order.indexOf(a.result.status)-order.indexOf(b.result.status)||(b.result.score||0)-(a.result.score||0)||b.result.skills.length-a.result.skills.length);
+    if(!subset.length)$("rows").append(make("div",active?"正在读取职位…":"点击「只筛选」查看候选，或先试筛模拟职位。","empty"));
+    subset.slice(0,max).forEach(x=>$("rows").append(card(x.job,x.result)));
+    $("more").hidden=max>=subset.length;
+  }
+  function report(job,result){
+    const {site,id,title,city,company,experience,salary,education,sample}=job;
+    const url=sample?"":Duo.publicURL(job);
+    records.set(Duo.key(job),{job:{site,id,title,city,company,experience,salary,education,sample,url},result});
+    if(!scheduled){scheduled=true;requestAnimationFrame(draw);}
+  }
+  function resetRows(sample=false){
+    demo=sample;records.clear();filter="all";max=25;
+    for(const s of Duo.sites){
+      $("state-"+s).className="substatus";
+      $("state-"+s).textContent=selected("platform").includes(s)?(sample?"离线试筛":"准备就绪"):"本轮未启用";
+    }
+    draw();
+  }
+  const logRows=()=> (log?.read()||[]).filter(x=>$("siteFilter").value==="all"||x.site===$("siteFilter").value);
+  const stamp=at=>new Date(at+28800000).toISOString().slice(0,19).replace("T"," ");
+  function drawLog(){
+    const rows=logRows();
+    $("logTitle").textContent="共 "+rows.length+" 条 · 待核实 "+rows.filter(x=>x.status==="unknown").length;
+    $("export").disabled=rows.length===0;
+    $("logRows").replaceChildren();
+    if(!rows.length)$("logRows").append(make("div",dbError||(installed?"暂无投递记录":"离线试用不读取或写入真实记录。"),"empty"));
+    rows.slice(0,logMax).forEach(row=>$("logRows").append(card(row,{status:row.status,reason:stamp(row.at)+"（北京时间）"+(row.reason?" · "+row.reason:""),skills:row.skills||[]})));
+    $("moreLog").hidden=rows.length<=logMax;
+  }
+  function simulate(){
+    if(active)return;
+    const cfg=valid();if(!cfg)return;
+    resetRows(true);
+    for(const s of cfg.sites){
+      const rows=examples.filter(j=>j.site===s).map(job=>({job,result:Duo.assess(job,cfg)}));
+      rows.forEach(({job,result})=>report(job,result));
+      $("state-"+s).textContent="模拟 "+rows.length+" 个 · 匹配 "+rows.filter(x=>x.result.status==="match").length+" 个";
+    }
+    messages(dbError||"当前只使用虚构职位，不联网，不占用名额。调整条件可查看变化。",dbError?"error":"");
+  }
+  async function refresh(){
+    if(!installed||active)return;
+    $("refresh").disabled=true;
+    try{
+      const tabs=await DualBrowser.sources();
+      for(const site of Duo.sites){
+        const box=$("source-"+site),old=box.value;
+        const relevant=tabs.filter(t=>t.site===site);
+        box.replaceChildren(new Option("按城市和方向依次搜索","auto"));
+        box.value="auto";
+        relevant.forEach((t,i)=>box.add(new Option((i+1)+" · "+t.title,String(t.id))));
+        if(relevant.some(t=>String(t.id)===old))box.value=old;
+      }
+      totals();
+    }catch{messages("未能获取搜索页，请检查扩展网站权限。","error");}
+    finally{$("refresh").disabled=false;}
+  }
+  const sources=()=>Object.fromEntries(Duo.sites.map(site=>[site,$("source-"+site).value]));
+  function busy(value){
+    for(const id of ["fields","demo","reset","refresh"])$(id).disabled=value;
+    for(const b of checks("platform"))b.disabled=value;
+    $("start").hidden=$("scan").hidden=value;
+    $("stop").hidden=!value;$("stop").disabled=false;
+    totals();
+  }
+  function progress(s,st){
+    $("state-"+s).textContent="已检查 "+st.examined+" 个 · "+st.message;
+    $("state-"+s).className="substatus "+(st.problem?"error":st.done?"":"busy");
+  }
+  async function run(live,cfg,choices){
+    if(!installed||!cfg||active||!log||!navigator.locks||(live&&!Duo.enabled()))return;
+    active=new AbortController();
+    busy(true);resetRows();
+    messages(live?"投递中。请保留工作台和任务标签页。":"正在筛选并核对详情，不会提交简历。","busy");
+    try{
+      await navigator.locks.request("dual-task-v1",{ifAvailable:true},async lock=>{
+        if(!lock)throw Error("另一个工作台正在执行任务，请勿同时运行。");
+        await log.reload();totals();
+        const status=await DualRunner.run({cfg,sources:choices,live,inspectOnly:!live,log,signal:active.signal,report,progress,update:totals});
+        if(Object.values(status).some(t=>t.problem))messages("本轮已结束，请查看上方各站提示和待核实记录。","error");
+        else messages(live?"本轮结束，可在投递记录中查看结果。":"仅筛选已完成，未投递。正式投递时会重新搜索并复核详情。");
+      });
+    }catch(e){messages(e.message||"任务中断，请核对投递记录。","error");}
+    finally{
+      for(const row of records.values())if(row.result.status==="pending"){
+        row.result={...row.result,status:"review",reason:"本轮已结束，此职位尚未完成核对"};
+      }
+      active=null;busy(false);draw();
+    }
+  }
+  $("scan").onclick=()=>run(false,valid(),sources());
+  $("start").onclick=()=>run(true,valid(),sources());
+  $("stop").onclick=()=>{active?.abort();$("stop").disabled=true;messages("正在停止，请稍候。");};
+  $("more").onclick=()=>{max+=25;draw();};
+  $("moreLog").onclick=()=>{logMax+=50;drawLog();};
+  $("siteFilter").onchange=()=>{logMax=50;drawLog();};
+  $("demo").onclick=simulate;
+  $("refresh").onclick=refresh;
+  $("config").onsubmit=e=>e.preventDefault();
+  $("config").onchange=()=>{
+    if(active)return;
+    totals();
+    if(demo)simulate();
+    else if(valid()){resetRows();messages(dbError||"条件已更新，可重新筛选。",dbError?"error":"");}
+  };
+  $("reset").onclick=()=>{fill(Duo.defaults);for(const s of Duo.sites)$("source-"+s).value="auto";$("config").onchange();};
+  $("export").onclick=()=>{
+    const escapeCell=x=>'"'+String(x??"").replace(/^\s*[=+\-@]/,m=>"'"+m).replaceAll('"','""')+'"';
+    const rows=[["北京时间","平台","职位","公司","城市","薪资","状态","匹配依据","链接"],...logRows().map(r=>[stamp(r.at),Duo.names[r.site],r.title,r.company,r.city,r.salary,labels[r.status],r.reason||"",Duo.publicURL(r)])];
+    const a=make("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(row=>row.map(escapeCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8;"}));
+    a.download="双站投递记录-"+Duo.day()+".csv";
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  };
+  window.addEventListener("pagehide",()=>active?.abort());
+  async function init(){
+    $("mode").textContent=installed?"本机扩展":"离线试用";
+    $("offline").hidden=installed;$("liveArea").hidden=$("refresh").hidden=!installed;
+    all(".choice").forEach(x=>x.hidden=!installed);
+    try{fill(installed?{...Duo.defaults,...JSON.parse(localStorage.getItem("dual-profile")||"{}")}:Duo.defaults);}catch{fill(Duo.defaults);}
+    totals();
+    if(!installed){simulate();nav("help");return;}
+    draw();
+    try{
+      if(!navigator.locks)throw Error();
+      const history=Duo.ledger(await Duo.database());
+      await history.reload();log=history;
+      totals();
+      messages("请先登录所选网站，核对默认在线简历及随附材料。");
+      await refresh();
+      window.addEventListener("focus",async()=>{
+        if(!active)try{await log.reload();}catch{}
+        totals();
+      });
+      setInterval(totals,60000);
+    }catch{
+      dbError="无法打开本机记录，已禁用联网任务。请检查浏览器存储权限。";
+      log=null;totals();messages(dbError,"error");
+    }
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双站求职助手 2.14 · 前程无忧与猎聘</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="matcher.js"></script>
+<script defer src="core.js"></script>
+<script defer src="job51.js"></script>
+<script defer src="liepin.js"></script>
+<script defer src="browser.js"></script>
+<script defer src="runner.js"></script>
+<script defer src="dashboard.js"></script>
+</head>
+<body>
+<header><div class="top wrap">
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#15594c"/><path d="m7 16 11-7 11 7-11 7Z" fill="#fff"/><path d="m7 21 11 7 11-7" fill="none" stroke="#a6e7bc" stroke-width="3" stroke-linejoin="round"/></svg><b>双站求职助手 2.14</b></div>
+  <nav><button data-nav="main" class="active">投递工作台</button><button data-nav="history">投递记录</button><button data-nav="follow" id="followNav" hidden>复聊</button><button data-nav="help">安装与使用</button></nav>
+  <span class="badge" id="mode">本机运行</span>
+</div></header>
+<main class="wrap">
+<section id="main">
+  <div class="heading"><div><h1>AI 应用开发</h1><p>全职社招 · 使用各平台默认在线简历</p></div><button id="demo" class="secondary">试筛模拟职位</button></div>
+  <div class="notice" id="offline" hidden><div><b>离线试用</b>　以下为虚构职位。你可以调整条件，查看哪些职位会入选。</div><button class="link" data-go="help">安装扩展 →</button></div>
+  <div class="notice" id="locked" hidden>今天只开放筛选。北京时间 2026 年 12 月 14 日起可手动启动投递，不会定时提交。</div>
+  <form id="config">
+    <div class="sites">
+      <div class="panel site" id="site-job51">
+        <div class="row">
+          <label class="check"><input type="checkbox" name="platform" value="job51" checked><strong>前程无忧</strong><span class="tag tag51">51job</span></label>
+          <a href="https://www.51job.com/" rel="noreferrer" target="_blank">打开网站 ↗</a>
+        </div>
+        <div class="budget"><b id="used-job51">0</b><label>/ <input id="limit-job51" type="number" min="1" max="150" value="150" required aria-label="前程无忧每日上限"> 今日已用</label><span id="stat-job51">已投 0 · 待核实 0</span></div>
+        <progress id="meter-job51" value="0" max="150"></progress>
+        <label class="choice" hidden>职位来源<select id="source-job51"><option value="auto">按城市和方向依次搜索</option></select></label>
+        <p id="state-job51" class="substatus" role="status">准备就绪</p>
+      </div>
+      <div class="panel site" id="site-liepin">
+        <div class="row">
+          <label class="check"><input type="checkbox" name="platform" value="liepin" checked><strong>猎聘</strong><span class="tag taglp">Liepin</span></label>
+          <a href="https://www.liepin.com/" rel="noreferrer" target="_blank">打开网站 ↗</a>
+        </div>
+        <div class="budget"><b id="used-liepin">0</b><label>/ <input id="limit-liepin" type="number" min="1" max="150" value="150" required aria-label="猎聘每日上限"> 今日已用</label><span id="stat-liepin">已投 0 · 待核实 0</span></div>
+        <progress id="meter-liepin" value="0" max="150"></progress>
+        <label class="choice" hidden>职位来源<select id="source-liepin"><option value="auto">按城市和方向依次搜索</option></select></label>
+        <label class="check" style="margin-top:12px;font-size:13px"><input id="chat" type="checkbox">无投递入口时点击「聊一聊」</label><p>只记点击，不发额外文字或附件。与投递共用猎聘每日上限。</p>
+        <p id="state-liepin" class="substatus" role="status">准备就绪</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel controls">
+        <div class="row"><h2>筛选条件</h2><button type="button" class="link" id="reset">恢复默认</button></div>
+        <fieldset id="fields">
+          <div class="field"><strong>工作城市</strong>
+            <div class="pills">
+              <label><input type="checkbox" name="city" value="上海"><span>上海</span></label>
+              <label><input type="checkbox" name="city" value="杭州"><span>杭州</span></label>
+              <label><input type="checkbox" name="city" value="苏州"><span>苏州</span></label>
+            </div>
+          </div>
+          <div class="field"><strong>目标方向</strong>
+            <label class="check"><input type="checkbox" name="dir" value="ai">AI 应用开发</label>
+            <label class="check"><input type="checkbox" name="dir" value="agent">Agent 开发 / 智能体开发</label>
+            <label class="check"><input type="checkbox" name="dir" value="llm">大模型应用开发</label>
+          </div>
+          <div class="twos">
+            <label>工作经验（年）<input id="years" type="number" min="0" max="60" required></label>
+            <label>最高学历<select id="degree"><option>大专</option><option>本科</option><option>硕士</option><option>博士</option></select></label>
+            <label>最低月薪（K）<input id="minK" type="number" min="0" max="999" step="0.5" placeholder="不限 · 可面议"></label>
+            <label>每组查看上限<select id="depth"><option value="30">30 个</option><option value="60">60 个</option><option value="100">100 个</option></select></label>
+          </div>
+          <label class="field">排除词<input type="text" id="exclude" placeholder="公司或职位关键词，用逗号分隔" maxlength="300"></label>
+          <label class="check cross"><input id="expand" type="checkbox">扩展搜索相关职位名</label>
+          <p>补充智能体开发、LLM 应用开发、RAG 开发等搜索词。投递前仍会核对详情。</p>
+          <label class="check cross"><input id="cross" type="checkbox">当天跨平台去重</label>
+          <p>公司、城市和职位名相同时只投一次。关闭后仍保留各站内部去重。</p>
+        </fieldset>
+      </div>
+      <div class="right">
+        <div class="panel action">
+          <div class="row"><h2>本轮任务</h2><button class="link" id="refresh" type="button" hidden>刷新已打开的职位页</button></div>
+          <p id="summary"></p>
+          <div id="liveArea" hidden>
+            <p id="remaining"></p>
+            <p>直接使用默认在线简历申请匹配职位。猎聘无投递入口时按上方设置处理。申请可能无法撤回。</p>
+            <div class="actions">
+            <button type="button" id="start" class="primary" disabled>开始自动投递</button>
+            <button type="button" id="scan" class="secondary">只筛选</button>
+            <button type="button" id="stop" class="danger" hidden>停止本轮</button>
+          </div>
+          </div>
+          <div id="stats" style="grid-template-columns:repeat(5,1fr)"><div><b id="nSeen">0</b>已识别</div><div><b id="nGood">0</b>匹配</div><div><b id="nSent">0</b>已投递</div><div><b id="nChat">0</b>已点沟通</div><div><b id="nCheck">0</b>待核实</div></div>
+          <p class="status" id="status" role="status">正在加载本机记录…</p>
+        </div>
+        <div class="panel results">
+          <div class="row"><h2 id="listTitle">筛选结果</h2><span id="count"></span></div>
+          <div class="filters" id="filters"></div>
+          <div id="rows"></div>
+          <button type="button" id="more" class="secondary" hidden>查看更多</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+<section id="history" hidden>
+  <div class="heading"><div><h1>投递记录</h1><p>按北京时间统计。结果待核实的点击也占用当日名额，工具不会自动重投。</p></div><button class="secondary" id="export">导出 CSV</button></div>
+  <div class="panel"><div class="row"><h2 id="logTitle">全部记录</h2><select id="siteFilter" aria-label="记录所属平台"><option value="all">两个平台</option><option value="job51">前程无忧</option><option value="liepin">猎聘</option></select></div><p id="verifyStatus" role="status" class="status" hidden></p><div id="logRows"></div><button id="moreLog" class="secondary" hidden>查看更多记录</button></div>
+</section>
+<section id="follow" hidden>
+  <div class="heading"><div><h1>复聊</h1><p>跟进猎聘历史会话。</p></div><button class="secondary" id="inboxOpen" type="button">打开并绑定猎聘</button></div>
+  <div class="panel">
+    <label for="followMessage"><b>招呼语</b></label>
+    <textarea id="followMessage" rows="3" maxlength="200" style="width:100%;font:inherit;margin:10px 0;padding:10px">您好！之前关注了贵公司的岗位，想跟进一下目前的招聘进度。如果方便的话，很期待和您进一步沟通。谢谢！</textarea>
+    <div class="row">
+      <button class="primary" id="inboxStart" type="button">自动发送招呼语</button>
+      <button class="secondary" id="inboxCheck" type="button">连接并检查猎聘</button>
+      <button class="secondary" id="followStart" type="button">按本机投递记录复聊</button>
+      <button class="secondary" id="followStop" type="button" hidden>停止复聊</button>
+    </div>
+    <p id="followStatus" role="status" class="status"></p>
+    <p>在猎聘展开「我的通讯」，回这里点「连接并检查猎聘」。开始复聊后，每个符合条件的历史会话都会发送一条填写好的文字。出现已发出的文字消息才计为成功。</p>
+  </div>
+  <div class="panel">
+    <div class="row"><h2>前程无忧</h2><a href="https://we.51job.com/pc/my/myjob" target="_blank" rel="noreferrer">打开我的求职</a></div>
+    <p>可复制上方招呼语，到前程无忧 App 的「消息」发送。下方列出本机已确认投递的岗位。</p>
+    <button class="secondary" id="followCopy" type="button">复制招呼语</button>
+  </div>
+  <div class="panel"><h2>复聊名单</h2><div id="followRows"></div><button class="secondary" id="followMore" type="button" hidden>查看更多</button></div>
+</section>
+<section id="help" hidden>
+  <div class="heading"><div><h1>前程无忧与猎聘</h1><p>双站求职助手 · 适用于桌面版 Chrome 和 Edge</p></div><button id="return" class="secondary" data-go="main">回到工作台</button></div>
+  <div class="panel reading">
+    <h2>双站求职助手 2.14</h2>
+    <p>已安装的用户请关闭旧工作台，用新版完整覆盖原扩展目录，在浏览器扩展管理页点击「重新加载」。从工具栏重新打开后核对左上角版本号。请勿同时启用新旧两份。</p>
+    <h2>安装与首次使用</h2>
+    <ol>
+      <li>将压缩包解压到固定位置。如果已有「双站求职助手」文件夹，可直接使用。</li>
+      <li>在 <a href="https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world?hl=zh-cn" target="_blank" rel="noreferrer">Chrome</a> 地址栏输入 <code>chrome://extensions</code>，或在 <a href="https://learn.microsoft.com/zh-cn/microsoft-edge/extensions/getting-started/extension-sideloading" target="_blank" rel="noreferrer">Edge</a> 输入 <code>edge://extensions</code>。打开「开发者模式」。</li>
+      <li>点击「加载已解压的扩展程序」或「加载解压缩的扩展」，选中含 <code>manifest.json</code> 的「双站求职助手」文件夹。之后请保留此文件夹。</li>
+      <li>在同一浏览器登录要使用的网站。核对 <a href="https://www.51job.com/" target="_blank" rel="noreferrer">前程无忧</a> 设为「快速投递」的简历和 <a href="https://www.liepin.com/" target="_blank" rel="noreferrer">猎聘</a> 的默认在线简历，检查是否附带其他材料。工具不会替你更改简历设置或选取电脑里的文件。</li>
+      <li>从浏览器工具栏点击扩展图标打开工作台。勾选一个或两个网站，检查上限和条件。先点「只筛选」，在结果中点职位名称查看原文。</li>
+    </ol>
+    <h2>启动后会发生什么</h2>
+    <p>登录并核对默认简历后，点击一次「开始自动投递」即可运行整轮，无需在工作台二次确认。打开扩展不会自动启动。「只筛选」也会核对候选详情，但不会提交申请。</p>
+    <p>默认每站搜索 3 个城市与 7 个职位关键词的 21 种组合。关闭扩展搜索后每站为 9 组。也可先在网站打开搜索结果，回工作台点击「刷新已打开的职位页」，再为该站指定搜索页。指定后会从此页开始读取，并尝试向后翻页。网站可能忽略部分检索参数，请核对实际结果。</p>
+    <p>自动投递会按当前选项重新检索。每批优先处理技术栈匹配较多的职位，打开详情核对编号、公司、职位名称和要求。只点明确的单职位申请按钮，遇到明确的当前岗位默认简历确认框，可再确认一次。猎聘只有「聊一聊」入口时，若开关已开启，匹配后只点击该入口。扩展不会在聊天框输入文字或发送附件。「已点沟通」只统计点击，不代表消息送达，亦不计作投递。该操作使用猎聘当日名额，同一编号不重复联系，不会阻止前程无忧直接申请同一岗位。</p>
+    <p>请保持工作台和任务页打开，不要手动切换任务页内容。两站交替按组处理。一站触发限额、登录、验证、付费、选简历或需要答题时，该站暂停，另一已选站可继续。需要停止两站时，点「停止本轮」。已发出的申请无法由工具撤回。</p>
+    <h2>筛选和名额</h2>
+    <p>针对全职社招。4 年经验可匹配 3–5 年，要求 5 年以上会跳过，1–3 年留待复核。本科可选大专及本科门槛，薪资默认不限，含面议。填写排除词可排除指定公司或工作内容。Python、FastAPI、RAG、LangGraph、NL2SQL、多智能体等技能会用于匹配和排序。对 Python 后端等泛开发职位，还会核对是否明确负责 AI 应用开发。</p>
+    <p>两站各自每天最多尝试 150 次，可分别调低。该上限只计算此扩展在当前浏览器配置中的尝试。网站可另设限制，名额用不完也不会放宽匹配条件。北京时间零点重置当日计数并结束旧任务。默认跨站跳过当天同公司、同城、同名的重复职位。相同平台、相同职位编号会一直去重。</p>
+    <p>网站明确报告成功后才记录为「已投递」。投递回执超时后会只读回查一次。仍未确认时保留「待核实」，占用一个名额，跳过该职位并继续。可在「投递记录」点击「只读回查」再次查看原职位的申请状态，不会重投。意外关闭工作台也可能留下待核实记录。</p>
+    <h2>适用范围与隐私</h2>
+    <p>此工具独立于 BOSS 直聘版本。按规则匹配，可能漏选或误判。站点改版或要求验证时，请回到网页处理。若未识别职位，可手动搜索后指定已有列表页，或只勾选另一个网站运行。</p>
+    <p>本机只保存设置、必要职位信息及投递记录，不读取密码或 Cookie，不向第三方模型发送数据。请勿在同一浏览器配置内混用多人的求职账号。清理扩展数据或卸载可能丢失历史去重记录，请定期导出。</p>
+    <p>平台可能限制自动化操作。仅在平台规则允许时使用。投递前请核对账号设置，尤其是前程无忧的快速申请简历、英文简历与求职信。参见 <a href="https://www.51job.com/pm/app/app_qa.php" target="_blank" rel="noreferrer">前程无忧官方帮助</a>。离线试用不会连接求职账号，试用设置与正式扩展分开。</p>
+  </div>
+</section>
+</main>
+</body>
+</html>
